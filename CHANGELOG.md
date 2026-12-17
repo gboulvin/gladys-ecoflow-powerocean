@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the EcoFlow PowerOcean integration, created from the Gladys JavaScript template.
+- First version of the EcoFlow PowerOcean integration: an EcoFlow cloud client (cloud transport only, the PowerOcean has no local API) and a read-only device with solar, home, grid, battery and daily production sensors.
+- Scene triggers `battery_low`, `battery_full`, `grid_direction_changed` and `system_offline`, fired when the situation changes.
+- Scene action `refresh_data` and dashboard widget `power_flow`.
+- Manifest texts and documentation in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` stays at 0.16.1, already the latest version.
+
+### Removed
+
+- The demo devices, the Open-Meteo example and their tests, manifest entries and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-ecoflow-powerocean/commits/main
