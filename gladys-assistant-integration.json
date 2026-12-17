@@ -3,177 +3,450 @@
   "type": "device",
   "name": "EcoFlow PowerOcean",
   "description": {
-    "en": "EcoFlow PowerOcean storage systems: solar production, battery, grid, home",
-    "fr": "Intégration EcoFlow PowerOcean pour Gladys Assistant.",
-    "de": "EcoFlow PowerOcean-Integration für Gladys Assistant.",
-    "es": "Integración de EcoFlow PowerOcean para Gladys Assistant."
+    "en": "EcoFlow PowerOcean storage: solar, battery, grid and home power",
+    "fr": "Stockage EcoFlow PowerOcean : solaire, batterie, réseau et maison",
+    "de": "EcoFlow PowerOcean: Solar, Batterie, Netz und Hausverbrauch im Blick",
+    "es": "EcoFlow PowerOcean: solar, batería, red y consumo de la casa"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ecoflow-powerocean:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ecoflow-powerocean/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "EcoFlow account",
+        "fr": "Compte EcoFlow",
+        "de": "EcoFlow-Konto",
+        "es": "Cuenta de EcoFlow"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The PowerOcean has no local API: values are read from the EcoFlow cloud with the account of the EcoFlow app.",
+        "fr": "Le PowerOcean n'a pas d'API locale : les valeurs sont lues dans le cloud EcoFlow avec le compte de l'application EcoFlow.",
+        "de": "Der PowerOcean hat keine lokale API: Die Werte werden mit dem Konto der EcoFlow-App aus der EcoFlow-Cloud gelesen.",
+        "es": "El PowerOcean no tiene API local: los valores se leen de la nube de EcoFlow con la cuenta de la app de EcoFlow."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/niltrip/powerocean",
+          "label": {
+            "en": "Home Assistant integration (reference)",
+            "fr": "Intégration Home Assistant (référence)",
+            "de": "Home-Assistant-Integration (Referenz)",
+            "es": "Integración de Home Assistant (referencia)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "description": {
+        "en": "E-mail of your EcoFlow account.",
+        "fr": "E-mail de votre compte EcoFlow.",
+        "de": "E-Mail Ihres EcoFlow-Kontos.",
+        "es": "Correo de su cuenta de EcoFlow."
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "password",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Password of your EcoFlow account.",
+        "fr": "Mot de passe de votre compte EcoFlow.",
+        "de": "Passwort Ihres EcoFlow-Kontos.",
+        "es": "Contraseña de su cuenta de EcoFlow."
+      }
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "serial",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "Serial number",
+        "fr": "Numéro de série",
+        "de": "Seriennummer",
+        "es": "Número de serie"
+      },
+      "description": {
+        "en": "Serial number of the PowerOcean, shown in the EcoFlow app.",
+        "fr": "Numéro de série du PowerOcean, visible dans l'application EcoFlow.",
+        "de": "Seriennummer des PowerOcean, in der EcoFlow-App sichtbar.",
+        "es": "Número de serie del PowerOcean, visible en la app de EcoFlow."
+      },
+      "placeholder": {
+        "en": "e.g. R371ZEB5XXXXXXXX",
+        "fr": "ex. R371ZEB5XXXXXXXX",
+        "de": "z. B. R371ZEB5XXXXXXXX",
+        "es": "p. ej. R371ZEB5XXXXXXXX"
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
       "default": 300,
       "min": 60,
-      "max": 3600
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
+      }
+    },
+    {
+      "key": "low_battery_threshold",
+      "type": "number",
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 99,
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für niedrigen Akku (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "Level under which the \"Battery low\" trigger fires.",
+        "fr": "Niveau sous lequel le déclencheur « Batterie faible » se produit.",
+        "de": "Ladestand, unter dem der Auslöser „Akku niedrig“ ausgelöst wird.",
+        "es": "Nivel por debajo del cual se activa el disparador «Batería baja»."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the EcoFlow connection",
+        "fr": "Tester la connexion EcoFlow",
+        "de": "EcoFlow-Verbindung testen",
+        "es": "Probar la conexión con EcoFlow"
+      }
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "battery_low",
+      "label": {
+        "en": "Battery low",
+        "fr": "Batterie faible",
+        "de": "Akku niedrig",
+        "es": "Batería baja"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The battery level dropped under the configured threshold.",
+        "fr": "Le niveau de la batterie est passé sous le seuil configuré.",
+        "de": "Der Akkustand ist unter die eingestellte Schwelle gefallen.",
+        "es": "El nivel de la batería bajó del umbral configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
         },
         {
-          "key": "target",
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold (%)",
+            "fr": "Seuil (%)",
+            "de": "Schwelle (%)",
+            "es": "Umbral (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_full",
+      "label": {
+        "en": "Battery full",
+        "fr": "Batterie pleine",
+        "de": "Akku voll",
+        "es": "Batería llena"
+      },
+      "description": {
+        "en": "The battery reached 100 %.",
+        "fr": "La batterie a atteint 100 %.",
+        "de": "Der Akku hat 100 % erreicht.",
+        "es": "La batería alcanzó el 100 %."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "grid_direction_changed",
+      "label": {
+        "en": "Grid direction changed",
+        "fr": "Sens du réseau changé",
+        "de": "Netzrichtung geändert",
+        "es": "Sentido de la red cambiado"
+      },
+      "description": {
+        "en": "The home started importing from or exporting to the grid.",
+        "fr": "La maison s'est mise à soutirer du réseau ou à y injecter.",
+        "de": "Das Haus bezieht nun Strom aus dem Netz oder speist ein.",
+        "es": "La casa empezó a consumir de la red o a inyectar en ella."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
+        },
+        {
+          "key": "direction",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New direction",
+            "fr": "Nouveau sens",
+            "de": "Neue Richtung",
+            "es": "Nuevo sentido"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "import",
+              "label": {
+                "en": "Import from the grid",
+                "fr": "Soutirage du réseau",
+                "de": "Bezug aus dem Netz",
+                "es": "Consumo de la red"
+              }
+            },
+            {
+              "value": "export",
+              "label": {
+                "en": "Export to the grid",
+                "fr": "Injection dans le réseau",
+                "de": "Einspeisung ins Netz",
+                "es": "Inyección a la red"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "direction",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Direction (import or export)",
+            "fr": "Sens (import ou export)",
+            "de": "Richtung (import oder export)",
+            "es": "Sentido (import o export)"
+          }
+        },
+        {
+          "key": "grid_power",
+          "type": "number",
+          "label": {
+            "en": "Grid power (W)",
+            "fr": "Puissance réseau (W)",
+            "de": "Netzleistung (W)",
+            "es": "Potencia de red (W)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "system_offline",
+      "label": {
+        "en": "System offline",
+        "fr": "Système hors ligne",
+        "de": "System offline",
+        "es": "Sistema sin conexión"
+      },
+      "description": {
+        "en": "The EcoFlow cloud could not be read after a successful read.",
+        "fr": "Le cloud EcoFlow n'a pas pu être lu après une lecture réussie.",
+        "de": "Die EcoFlow-Cloud konnte nach einem erfolgreichen Lesen nicht gelesen werden.",
+        "es": "No se pudo leer la nube de EcoFlow tras una lectura correcta."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "System",
+            "fr": "Système",
+            "de": "System",
+            "es": "Sistema"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "reason",
+          "type": "string",
+          "label": {
+            "en": "Reason",
+            "fr": "Raison",
+            "de": "Grund",
+            "es": "Motivo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Refresh the PowerOcean data",
+        "fr": "Rafraîchir les données du PowerOcean",
+        "de": "PowerOcean-Daten aktualisieren",
+        "es": "Actualizar los datos del PowerOcean"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the EcoFlow cloud now and return the main values.",
+        "fr": "Lit le cloud EcoFlow maintenant et renvoie les valeurs principales.",
+        "de": "Liest jetzt die EcoFlow-Cloud und liefert die Hauptwerte.",
+        "es": "Lee la nube de EcoFlow ahora y devuelve los valores principales."
+      },
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "solar_power",
+          "type": "number",
+          "label": {
+            "en": "Solar power (W)",
+            "fr": "Puissance solaire (W)",
+            "de": "Solarleistung (W)",
+            "es": "Potencia solar (W)"
+          }
+        },
+        {
+          "key": "home_power",
+          "type": "number",
+          "label": {
+            "en": "Home power (W)",
+            "fr": "Puissance maison (W)",
+            "de": "Hausleistung (W)",
+            "es": "Potencia de la casa (W)"
+          }
+        },
+        {
+          "key": "grid_power",
+          "type": "number",
+          "label": {
+            "en": "Grid power (W)",
+            "fr": "Puissance réseau (W)",
+            "de": "Netzleistung (W)",
+            "es": "Potencia de red (W)"
+          }
+        },
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "power_flow",
+      "icon": "zap",
+      "action_timeout_seconds": 60,
+      "label": {
+        "en": "Power flow",
+        "fr": "Flux d’énergie",
+        "de": "Energiefluss",
+        "es": "Flujo de energía"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Solar, home and grid power, battery level and a refresh button.",
+        "fr": "Puissances solaire, maison et réseau, niveau de batterie et bouton de rafraîchissement.",
+        "de": "Solar-, Haus- und Netzleistung, Akkustand und Aktualisieren-Taste.",
+        "es": "Potencias solar, de la casa y de la red, nivel de batería y botón de actualización."
+      }
     }
   ]
 }

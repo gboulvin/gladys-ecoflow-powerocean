@@ -30,7 +30,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = [];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -135,7 +135,6 @@ test('config_schema defaults stay consistent with DEFAULT_CONFIG', () => {
 
 test('section fields are purely presentational', () => {
   const sections = manifest.config_schema.filter((f) => f.type === 'section');
-  assert.ok(sections.length > 0, 'the template demonstrates at least one section block');
   for (const section of sections) {
     // A section stores NO value: declaring `required`, `default` or
     // `placeholder` on it rejects the manifest, and its key must never leak
@@ -201,4 +200,27 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('the manifest is cloud only, as the PowerOcean has no local API', () => {
+  assert.deepEqual(manifest.transports, ['cloud']);
+});
+
+test('every multi-language text of the manifest has en, fr, de and es', () => {
+  const missing = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) {
+      node.forEach((item, i) => walk(item, `${path}[${i}]`));
+    } else if (node && typeof node === 'object') {
+      if ('en' in node) {
+        for (const lang of ['en', 'fr', 'de', 'es']) {
+          if (!node[lang]) missing.push(`${path}.${lang}`);
+        }
+      } else {
+        for (const [k, v] of Object.entries(node)) walk(v, `${path}.${k}`);
+      }
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });
