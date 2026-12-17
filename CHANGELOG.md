@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - First version of the EcoFlow PowerOcean integration: an EcoFlow cloud client (cloud transport only, the PowerOcean has no local API) and a read-only device with solar, home, grid, battery and daily production sensors.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, the Open-Meteo example and their tests, manifest entries and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-ecoflow-powerocean/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-ecoflow-powerocean/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-ecoflow-powerocean/releases/tag/v1.1.0
